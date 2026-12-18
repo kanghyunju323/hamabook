@@ -309,6 +309,19 @@ gtag('config', 'G-3EEZ2H72N4');
   </div>
 </div><script src="assets/lead-log.js"></script><script src="assets/privacy.js"></script><script src="assets/analytics.js"></script>
 <script>
+var landingVariant=new URLSearchParams(window.location.search).get("landing");
+if(landingVariant==="before"){
+  var introBook=document.querySelector(".art .bk");
+  var introBookImage=introBook&&introBook.querySelector("img");
+  if(introBook&&introBookImage){
+    introBook.classList.remove("bk-popup");
+    introBookImage.src="assets/dinosaur-cover.webp";
+    introBookImage.alt="펼쳐라, 공룡시대! 책 닫힌 표지";
+    document.body.dataset.landingVariant="before";
+  }
+}else{
+  document.body.dataset.landingVariant="after";
+}
 document.querySelectorAll(".cover-gallery").forEach(function(gallery){
   var slides=Array.from(gallery.querySelectorAll(".cover-slide"));
   var current=0;
@@ -387,4 +400,5 @@ document.querySelectorAll(".detail-more").forEach(function(detail){
 </script>
 </body>
 </html>
+
 
